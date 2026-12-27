@@ -1,0 +1,81 @@
+{
+  "project_name": "my_video_dub",
+  "workdir": "./work",
+  "input_video": "/path/to/input_video.mp4",
+  "output_video": "/path/to/output_dubbed_pt_br.mp4",
+  "source_lang": "auto",
+  "target_lang": "pt-BR",
+  "target_lang_iso3": "por",
+  "audio_track_title": "Português (Brasil)",
+  "offline": true,
+  "sample_rate": 44100,
+  "text_field": "text",
+  "dialogue_windows": [],
+  "preserve_spans": [],
+  "chime_preserve_spans": [],
+  "continuous_suppress_spans": [],
+  "rms_regions": [],
+  "analyze": {
+    "vad_threshold": 0.45,
+    "vad_min_speech_ms": 250,
+    "vad_min_silence_ms": 400,
+    "vad_merge_gap_s": 6.0,
+    "vad_pad_s": 2.0,
+    "ocr_fps": 0.5,
+    "ocr_crop_bottom": 0.22,
+    "ocr_lang": "eng"
+  },
+  "separation": {
+    "model": "htdemucs",
+    "device": "cpu",
+    "shifts": 0,
+    "overlap": 0.25,
+    "fade_ms": 100.0
+  },
+  "whisper": {
+    "model": "small",
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 5
+  },
+  "translate": {
+    "engine": "argos",
+    "pivot_lang": "en"
+  },
+  "tts": {
+    "engine": "kokoro",
+    "concurrency": 4,
+    "use_cache": true,
+    "min_rb_ratio": 0.78,
+    "max_slack_s": 0.25
+  },
+  "roles": {
+    "speaker_1": {
+      "preset": "male_adult",
+      "pan": 0.0
+    },
+    "speaker_2": {
+      "preset": "female_adult",
+      "pan": 0.0
+    }
+  },
+  "mix": {
+    "shout_rms_bounds": [-14.0, -9.0],
+    "mask_pad_s": 0.06,
+    "mask_smooth_ms": 80.0,
+    "duck_threshold_db": -20.0,
+    "duck_db": -1.5,
+    "duck_smooth_ms": 120.0,
+    "limiter_ceiling_db": -1.0,
+    "max_clip_boost_db": 14.0,
+    "audio_bitrate": "192k",
+    "keep_original_audio": false
+  },
+  "verify": {
+    "spot_segments": [],
+    "highlight_windows": [],
+    "max_dur_diff_s": 0.15,
+    "max_rms_diff_db": 3.5,
+    "max_peak_db": -0.3
+  }
+}

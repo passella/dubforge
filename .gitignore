@@ -1,0 +1,35 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Heavy local media & intermediate artifacts
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.srt
+*.log
+clips/
+tts_cache/
+work/
+
+# Local project data (keep configs/template_project.json tracked)
+configs/*
+!configs/template_project.json
+script*.json
+whisper*.json
+analysis_report.json
+verify_report.json
+ground_truth_lines.json
+draft_script.json
+*.tsv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
